@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import me.partypronl.piggy.navigation.RootNavHost
 import me.partypronl.piggy.ui.theme.PiggyTheme
 import org.koin.androidx.compose.KoinAndroidContext
 
@@ -22,30 +23,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             PiggyTheme {
                 KoinAndroidContext {
-                    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                        Greeting(
-                            name = "Android",
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    }
+                    RootNavHost(modifier = Modifier.fillMaxSize())
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    PiggyTheme {
-        Greeting("Android")
     }
 }
