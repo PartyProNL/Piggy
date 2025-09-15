@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "me.partypronl.piggy"
-    compileSdk = 36
+    compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
         applicationId = "me.partypronl.piggy"
-        minSdk = 24
-        targetSdk = 36
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -26,13 +26,17 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.toVersion(libs.versions.jvm.get().toInt())
+        targetCompatibility = JavaVersion.toVersion(libs.versions.jvm.get().toInt())
+        isCoreLibraryDesugaringEnabled = true
     }
+
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = libs.versions.jvm.get()
     }
+
     buildFeatures {
         compose = true
     }
@@ -43,7 +47,7 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":presentation"))
     implementation(project(":data-core"))
-//    implementation(project(":data-local"))
+    implementation(project(":data-local"))
 
     // Android
     implementation(libs.androidx.core.ktx)
@@ -77,4 +81,8 @@ dependencies {
 
     // Desugaring
     coreLibraryDesugaring(libs.desugar)
+}
+
+ksp {
+    arg("KOIN_CONFIG_CHECK","true")
 }
