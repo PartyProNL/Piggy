@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "Piggy"
 include(":app")
 include(":domain")
+include(":data-core")
