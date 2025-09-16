@@ -7,7 +7,10 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import kotlinx.serialization.Serializable
+import me.partypronl.piggy.budget.BudgetScreen
+import me.partypronl.piggy.home.HomeScreen
 import me.partypronl.piggy.login.LoginScreen
+import me.partypronl.piggy.tracking.TrackingScreen
 
 @Serializable
 data object RootNavGraph {
@@ -17,6 +20,12 @@ data object RootNavGraph {
 
     @Serializable
     data object Home
+
+    @Serializable
+    data object Tracking
+
+    @Serializable
+    data object Budget
 }
 
 fun NavGraphBuilder.rootRoutes(
@@ -30,6 +39,23 @@ fun NavGraphBuilder.rootRoutes(
     }
 
     composable<RootNavGraph.Home> {
-        Text(text = "Home")
+        HomeScreen(
+            navController = navController,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    composable<RootNavGraph.Tracking> {
+        TrackingScreen(
+            navController = navController,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    composable<RootNavGraph.Budget> {
+        BudgetScreen(
+            navController = navController,
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }

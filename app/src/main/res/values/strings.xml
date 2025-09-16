@@ -9,4 +9,7 @@
     <string name="biometrics_login_failed_icon_alt">Biometrics login failed</string>
     <string name="biometrics_login_continue">Continue</string>
     <string name="biometrics_login_retry">Try again</string>
+    <string name="main_navigation_home">Home</string>
+    <string name="main_navigation_tracking">Tracking</string>
+    <string name="main_navigation_budget">Budget</string>
 </resources>
