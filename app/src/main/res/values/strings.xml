@@ -3,4 +3,10 @@
     <string name="piggy_logo_alt">Piggy logo</string>
     <string name="biometrics_login_title">Biometrics login</string>
     <string name="biometrics_login_subtitle">We need to verify that it\'s really you</string>
+    <string name="biometrics_login_failed_title">Biometrics login failed</string>
+    <string name="biometrics_login_failed_subtitle">You can\'t fool us, try again</string>
+    <string name="biometrics_login_icon_alt">Awaiting biometrics login</string>
+    <string name="biometrics_login_failed_icon_alt">Biometrics login failed</string>
+    <string name="biometrics_login_continue">Continue</string>
+    <string name="biometrics_login_retry">Try again</string>
 </resources>

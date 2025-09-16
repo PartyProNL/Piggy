@@ -14,12 +14,20 @@ private val DarkColorScheme = darkColorScheme(
     surfaceContainerHighest = White100,
     onSurface = White0,
     inverseOnSurface = White40,
+    primaryContainer = PrimaryContainer,
+    onPrimaryContainer = OnPrimaryContainer,
+    errorContainer = ErrorContainer,
+    onErrorContainer = OnErrorContainer,
 )
 
 private val LightColorScheme = lightColorScheme(
     surfaceContainerHighest = White100,
     onSurface = White0,
     inverseOnSurface = White40,
+    primaryContainer = PrimaryContainer,
+    onPrimaryContainer = OnPrimaryContainer,
+    errorContainer = ErrorContainer,
+    onErrorContainer = OnErrorContainer,
 )
 
 @Composable

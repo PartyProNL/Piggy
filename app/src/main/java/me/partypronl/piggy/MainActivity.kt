@@ -16,7 +16,10 @@ class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PiggyTheme {
+            PiggyTheme(
+                dynamicColor = false,
+                darkTheme = false,
+            ) {
                 KoinAndroidContext {
                     RootNavHost(modifier = Modifier.fillMaxSize())
                 }
