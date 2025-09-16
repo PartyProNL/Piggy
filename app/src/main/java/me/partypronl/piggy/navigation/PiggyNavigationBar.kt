@@ -1,8 +1,12 @@
 package me.partypronl.piggy.navigation
 
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,6 +52,11 @@ private fun Content(
 ) = NavigationBar(
     modifier = modifier,
 ) {
+    val itemColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = NavigationBarDefaults.containerColor,
+        indicatorColor = MaterialTheme.colorScheme.onSurface,
+    )
+
     NavigationBarItem(
         selected = currentDestination?.hasRoute(RootNavGraph.Home::class) ?: false,
         onClick = onClickHome,
@@ -60,6 +69,7 @@ private fun Content(
         label = {
             Text(text = stringResource(R.string.main_navigation_home))
         },
+        colors = itemColors,
     )
 
     NavigationBarItem(
@@ -74,6 +84,7 @@ private fun Content(
         label = {
             Text(text = stringResource(R.string.main_navigation_tracking))
         },
+        colors = itemColors,
     )
 
     NavigationBarItem(
@@ -88,6 +99,7 @@ private fun Content(
         label = {
             Text(text = stringResource(R.string.main_navigation_budget))
         },
+        colors = itemColors,
     )
 }
 
