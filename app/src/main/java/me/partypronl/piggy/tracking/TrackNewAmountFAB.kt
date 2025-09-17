@@ -11,33 +11,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import androidx.navigation.NavController
 import me.partypronl.piggy.R
+import me.partypronl.piggy.presentation.tracking.new.TrackNewAmountSelectorNavigation
+import me.partypronl.piggy.presentation.tracking.new.TrackNewAmountSelectorViewModel
+import me.partypronl.piggy.presentation.util.EventFlow
+import me.partypronl.piggy.util.CollectEvents
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun TrackNewExpensesFAB(
-    onClickTrackExpense: () -> Unit,
-    onClickTrackIncome: () -> Unit,
+fun TrackNewAmountFAB(
+    navController: NavController,
     modifier: Modifier = Modifier,
+    viewModel: TrackNewAmountSelectorViewModel = koinViewModel(),
 ) {
-    var menuExpanded by remember { mutableStateOf(false) }
+    viewModel.navigation.HandleNavigation(navController)
 
+    var menuExpanded by remember { mutableStateOf(false) }
     BackHandler(menuExpanded) { menuExpanded = false }
 
     Menu(
         expanded = menuExpanded,
         onToggleExpanded = { menuExpanded = !menuExpanded },
-        onClickTrackExpense = onClickTrackExpense,
-        onClickTrackIncome = onClickTrackIncome,
+        onClickTrackExpense = viewModel::onTrackNewExpenseClicked,
+        onClickTrackIncome = viewModel::onTrackNewIncomeClicked,
         modifier = modifier,
     )
 }
@@ -120,4 +125,15 @@ private fun Menu(
             )
         },
     )
+}
+
+@Composable
+private fun EventFlow<TrackNewAmountSelectorNavigation>.HandleNavigation(navController: NavController) {
+    CollectEvents {
+        when (it) {
+            is TrackNewAmountSelectorNavigation.OpenCategorySelection -> {
+                // TODO navController.navigate()
+            }
+        }
+    }
 }

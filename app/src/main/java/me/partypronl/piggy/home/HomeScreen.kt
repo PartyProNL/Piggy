@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import me.partypronl.piggy.generic.PiggyTopBar
 import me.partypronl.piggy.navigation.PiggyNavigationBar
+import me.partypronl.piggy.tracking.TrackNewAmountFAB
 
 @Composable
 fun HomeScreen(
@@ -30,6 +31,7 @@ private fun Content(
 ) = Scaffold(
     topBar = { PiggyTopBar() },
     bottomBar = { PiggyNavigationBar(navController) },
+    floatingActionButton = { TrackNewAmountFAB(navController) },
     modifier = modifier,
 ) { innerPadding ->
     Column(modifier = Modifier.padding(innerPadding)) {

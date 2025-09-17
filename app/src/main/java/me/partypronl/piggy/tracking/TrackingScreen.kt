@@ -30,12 +30,7 @@ private fun Content(
 ) = Scaffold(
     topBar = { PiggyTopBar() },
     bottomBar = { PiggyNavigationBar(navController) },
-    floatingActionButton = {
-        TrackNewExpensesFAB(
-            onClickTrackExpense = {}, // TODO
-            onClickTrackIncome = {}, // TODO
-        )
-    },
+    floatingActionButton = { TrackNewAmountFAB(navController) },
     modifier = modifier,
 ) { innerPadding ->
     Column(modifier = Modifier.padding(innerPadding)) {
