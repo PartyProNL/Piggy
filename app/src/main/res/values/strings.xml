@@ -12,4 +12,11 @@
     <string name="main_navigation_home">Home</string>
     <string name="main_navigation_tracking">Tracking</string>
     <string name="main_navigation_budget">Budget</string>
+    <string name="category_selection_title">Select a category</string>
+    <string name="category_selection_subtitle">Choose from the list below or create a new one</string>
+    <string name="category_selection_continue">Continue</string>
+    <string name="track_expense">Track expense</string>
+    <string name="track_income">Track income</string>
+    <string name="back">Back</string>
+    <string name="new_category">New category</string>
 </resources>

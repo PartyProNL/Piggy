@@ -18,6 +18,8 @@ private val DarkColorScheme = darkColorScheme(
     onPrimaryContainer = OnPrimaryContainer,
     errorContainer = ErrorContainer,
     onErrorContainer = OnErrorContainer,
+    surfaceVariant = White70,
+    onSurfaceVariant = White30,
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -28,6 +30,8 @@ private val LightColorScheme = lightColorScheme(
     onPrimaryContainer = OnPrimaryContainer,
     errorContainer = ErrorContainer,
     onErrorContainer = OnErrorContainer,
+    surfaceVariant = White70,
+    onSurfaceVariant = White30,
 )
 
 @Composable

@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import me.partypronl.piggy.R
+import me.partypronl.piggy.generic.PiggyHeader
 import me.partypronl.piggy.generic.PiggyTopBar
 import me.partypronl.piggy.generic.button.PiggyButton
 import me.partypronl.piggy.navigation.RootNavGraph
@@ -105,30 +106,19 @@ private fun Content(
 private fun Header(
     hasFailed: Boolean,
     modifier: Modifier = Modifier,
-) = Column(
-    verticalArrangement = Arrangement.spacedBy(8.dp),
+) = PiggyHeader(
+    title = if (!hasFailed) {
+        stringResource(R.string.biometrics_login_title)
+    } else {
+        stringResource(R.string.biometrics_login_failed_title)
+    },
+    subtitle = if (!hasFailed) {
+        stringResource(R.string.biometrics_login_subtitle)
+    } else {
+        stringResource(R.string.biometrics_login_failed_subtitle)
+    },
     modifier = modifier,
-) {
-    Text(
-        style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.onSurface,
-        text = if (!hasFailed) {
-            stringResource(R.string.biometrics_login_title)
-        } else {
-            stringResource(R.string.biometrics_login_failed_title)
-        },
-    )
-
-    Text(
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.inverseOnSurface,
-        text = if (!hasFailed) {
-            stringResource(R.string.biometrics_login_subtitle)
-        } else {
-            stringResource(R.string.biometrics_login_failed_subtitle)
-        },
-    )
-}
+)
 
 @Composable
 private fun StatusIndicator(

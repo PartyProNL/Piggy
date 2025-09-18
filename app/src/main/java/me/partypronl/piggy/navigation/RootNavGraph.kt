@@ -6,11 +6,15 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import me.partypronl.piggy.budget.BudgetScreen
+import me.partypronl.piggy.domain.tracking.model.AmountType
 import me.partypronl.piggy.home.HomeScreen
 import me.partypronl.piggy.login.LoginScreen
 import me.partypronl.piggy.tracking.TrackingScreen
+import me.partypronl.piggy.tracking.new.CategorySelectionScreen
+import me.partypronl.piggy.util.createNavType
 
 @Serializable
 data object RootNavGraph {
@@ -26,6 +30,9 @@ data object RootNavGraph {
 
     @Serializable
     data object Budget
+
+    @Serializable
+    data class SelectCategory(val type: AmountType)
 }
 
 fun NavGraphBuilder.rootRoutes(
@@ -54,6 +61,16 @@ fun NavGraphBuilder.rootRoutes(
 
     composable<RootNavGraph.Budget> {
         BudgetScreen(
+            navController = navController,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    composable<RootNavGraph.SelectCategory>(
+        typeMap = mapOf(createNavType(AmountType::class)),
+    ) {
+        CategorySelectionScreen(
+            type = it.toRoute<RootNavGraph.SelectCategory>().type,
             navController = navController,
             modifier = Modifier.fillMaxSize(),
         )

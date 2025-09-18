@@ -65,6 +65,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coroutines.core)
     implementation(libs.kotlin.datetime)
+    implementation(libs.kotlin.reflect)
 
     // Koin
     implementation(platform(libs.koin.bom))

@@ -21,14 +21,16 @@ fun PiggyButton(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
-    @DrawableRes icon: Int = R.drawable.ic_fingerprint,
+    enabled: Boolean = true,
+    @DrawableRes icon: Int = R.drawable.ic_arrow_right,
 ) = Button(
     onClick = onClick,
+    enabled = enabled,
     colors = ButtonColors(
         containerColor = MaterialTheme.colorScheme.onSurface,
         contentColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-        disabledContainerColor = MaterialTheme.colorScheme.onSurface,
-        disabledContentColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        disabledContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7F),
+        disabledContentColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7F),
     ),
     contentPadding = PaddingValues(
         horizontal = 16.dp,

@@ -1,6 +1,8 @@
 package me.partypronl.piggy.generic
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,7 +28,10 @@ fun PiggyTopBar(
     modifier = modifier
         .fillMaxWidth()
         .statusBarsPadding()
-        .padding(vertical = 20.dp),
+        .padding(
+            top = 20.dp,
+            bottom = 10.dp,
+        ),
 ) {
     Icon(
         painter = painterResource(R.drawable.ic_piggy),
@@ -42,4 +47,39 @@ fun PiggyTopBar(
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurface,
     )
+}
+
+@Composable
+fun NavigablePiggyTopBar(
+    text: String,
+    leadingButton: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    trailingButton: @Composable () -> Unit = {},
+) = Column(modifier = modifier) {
+    PiggyTopBar()
+
+    Box(
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .fillMaxWidth(),
+    ) {
+        Box(
+            modifier = Modifier.align(Alignment.CenterStart),
+        ) {
+            leadingButton()
+        }
+
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.align(Alignment.Center),
+        )
+
+        Box(
+            modifier = Modifier.align(Alignment.CenterEnd),
+        ) {
+            trailingButton()
+        }
+    }
 }
