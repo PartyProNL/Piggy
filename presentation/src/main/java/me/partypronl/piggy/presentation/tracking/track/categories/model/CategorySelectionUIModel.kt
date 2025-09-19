@@ -1,4 +1,4 @@
-package me.partypronl.piggy.presentation.tracking.new.categories.model
+package me.partypronl.piggy.presentation.tracking.track.categories.model
 
 data class CategorySelectionUIModel(
     val categories: List<SelectableCategoryUIModel>? = null,

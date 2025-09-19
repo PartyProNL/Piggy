@@ -1,4 +1,4 @@
-package me.partypronl.piggy.presentation.tracking.new.categories.model
+package me.partypronl.piggy.presentation.tracking.track.categories.model
 
 import me.partypronl.piggy.domain.tracking.category.model.Category
 

@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.lerp
 import androidx.navigation.NavController
 import me.partypronl.piggy.R
 import me.partypronl.piggy.navigation.RootNavGraph
-import me.partypronl.piggy.presentation.tracking.new.TrackNewAmountSelectorNavigation
-import me.partypronl.piggy.presentation.tracking.new.TrackNewAmountSelectorViewModel
+import me.partypronl.piggy.presentation.tracking.track.TrackNewAmountSelectorNavigation
+import me.partypronl.piggy.presentation.tracking.track.TrackNewAmountSelectorViewModel
 import me.partypronl.piggy.presentation.util.EventFlow
 import me.partypronl.piggy.util.CollectEvents
 import org.koin.androidx.compose.koinViewModel

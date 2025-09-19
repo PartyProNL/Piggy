@@ -1,11 +1,11 @@
-package me.partypronl.piggy.presentation.tracking.new.categories
+package me.partypronl.piggy.presentation.tracking.track.categories
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import me.partypronl.piggy.domain.tracking.category.GetCategories
-import me.partypronl.piggy.presentation.tracking.new.categories.model.CategorySelectionUIModel
-import me.partypronl.piggy.presentation.tracking.new.categories.model.SelectableCategoryUIModel
+import me.partypronl.piggy.presentation.tracking.track.categories.model.CategorySelectionUIModel
+import me.partypronl.piggy.presentation.tracking.track.categories.model.SelectableCategoryUIModel
 import me.partypronl.piggy.presentation.util.MutableEventFlow
 import me.partypronl.piggy.presentation.util.asEventFlow
 import me.partypronl.piggy.presentation.util.emitEvent

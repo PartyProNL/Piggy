@@ -1,4 +1,4 @@
-package me.partypronl.piggy.presentation.tracking.new
+package me.partypronl.piggy.presentation.tracking.track
 
 import me.partypronl.piggy.domain.tracking.model.AmountType
 

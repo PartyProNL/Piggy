@@ -1,4 +1,4 @@
-package me.partypronl.piggy.tracking.new
+package me.partypronl.piggy.tracking.track
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -6,15 +6,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -30,11 +24,11 @@ import me.partypronl.piggy.generic.NavigablePiggyTopBar
 import me.partypronl.piggy.generic.PiggyHeader
 import me.partypronl.piggy.generic.button.PiggyButton
 import me.partypronl.piggy.generic.chip.PiggyChip
-import me.partypronl.piggy.presentation.tracking.new.categories.CategorySelectionArgs
-import me.partypronl.piggy.presentation.tracking.new.categories.CategorySelectionNavigation
-import me.partypronl.piggy.presentation.tracking.new.categories.CategorySelectionViewModel
-import me.partypronl.piggy.presentation.tracking.new.categories.model.CategorySelectionUIModel
-import me.partypronl.piggy.presentation.tracking.new.categories.model.SelectableCategoryUIModel
+import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionArgs
+import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionNavigation
+import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionViewModel
+import me.partypronl.piggy.presentation.tracking.track.categories.model.CategorySelectionUIModel
+import me.partypronl.piggy.presentation.tracking.track.categories.model.SelectableCategoryUIModel
 import me.partypronl.piggy.presentation.util.EventFlow
 import me.partypronl.piggy.util.CollectEvents
 import org.koin.androidx.compose.koinViewModel

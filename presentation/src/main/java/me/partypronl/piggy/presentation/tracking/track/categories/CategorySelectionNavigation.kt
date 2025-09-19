@@ -1,4 +1,4 @@
-package me.partypronl.piggy.presentation.tracking.new.categories
+package me.partypronl.piggy.presentation.tracking.track.categories
 
 sealed interface CategorySelectionNavigation {
 

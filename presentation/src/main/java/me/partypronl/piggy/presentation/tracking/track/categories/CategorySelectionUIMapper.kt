@@ -1,7 +1,7 @@
-package me.partypronl.piggy.presentation.tracking.new.categories
+package me.partypronl.piggy.presentation.tracking.track.categories
 
 import me.partypronl.piggy.domain.tracking.category.model.Category
-import me.partypronl.piggy.presentation.tracking.new.categories.model.SelectableCategoryUIModel
+import me.partypronl.piggy.presentation.tracking.track.categories.model.SelectableCategoryUIModel
 import org.koin.core.annotation.Factory
 
 @Factory
