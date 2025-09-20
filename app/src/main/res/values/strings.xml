@@ -19,4 +19,8 @@
     <string name="track_income">Track income</string>
     <string name="back">Back</string>
     <string name="new_category">New category</string>
+    <string name="save_category">Save</string>
+    <string name="new_category_label">New category name</string>
+    <string name="new_category_placeholder_expense">Rent, electricity, groceries, etc.</string>
+    <string name="new_category_placeholder_income">Salary, gifts, etc.</string>
 </resources>

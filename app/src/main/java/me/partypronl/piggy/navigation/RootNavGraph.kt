@@ -12,7 +12,7 @@ import me.partypronl.piggy.domain.tracking.model.AmountType
 import me.partypronl.piggy.home.HomeScreen
 import me.partypronl.piggy.login.LoginScreen
 import me.partypronl.piggy.tracking.TrackingScreen
-import me.partypronl.piggy.tracking.track.CategorySelectionScreen
+import me.partypronl.piggy.tracking.track.categories.CategorySelectionScreen
 import me.partypronl.piggy.util.createNavType
 
 @Serializable

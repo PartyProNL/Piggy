@@ -48,6 +48,12 @@ class CategorySelectionViewModel(
         _navigation.emitEvent(CategorySelectionNavigation.OpenCreateCategory)
     }
 
+    fun onCategoryCreated(name: String) {
+        loadCategories()
+        val newCategory = _uiModel.value.categories?.find { it.name == name } ?: return
+        _uiModel.value = _uiModel.value.copy(selectedCategory = newCategory)
+    }
+
     private fun loadCategories() {
         val categories = getCategories(args.type)
         val mapped = mapper.toUIModels(categories)

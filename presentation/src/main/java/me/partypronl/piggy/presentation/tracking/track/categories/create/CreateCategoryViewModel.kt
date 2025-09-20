@@ -9,10 +9,11 @@ import me.partypronl.piggy.presentation.util.MutableEventFlow
 import me.partypronl.piggy.presentation.util.asEventFlow
 import me.partypronl.piggy.presentation.util.emitEvent
 import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.InjectedParam
 
 @KoinViewModel
 class CreateCategoryViewModel(
-    private val args: CreateCategoryArgs,
+    @InjectedParam private val args: CreateCategoryArgs,
     private val createCategory: CreateCategory,
 ) : ViewModel() {
 
@@ -22,17 +23,23 @@ class CreateCategoryViewModel(
     private val _navigation = MutableEventFlow<CreateCategoryNavigation>()
     val navigation = _navigation.asEventFlow()
 
+    fun onScreenStarted() {
+        _uiModel.value = CreateCategoryUIModel()
+    }
+
     fun onNameInput(name: String) {
         _uiModel.value = _uiModel.value.copy(currentName = name)
     }
 
     fun onSaveClicked() {
+        val categoryName = _uiModel.value.currentName
         createCategory(
-            name = _uiModel.value.currentName,
+            name = categoryName,
             type = args.type,
         )
 
         _navigation.emitEvent(CreateCategoryNavigation.GoBack)
+        args.updateSelectionViewModel(categoryName)
     }
 
     fun onBackClicked() {

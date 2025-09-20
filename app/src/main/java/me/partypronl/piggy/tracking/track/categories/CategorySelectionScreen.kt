@@ -1,4 +1,4 @@
-package me.partypronl.piggy.tracking.track
+package me.partypronl.piggy.tracking.track.categories
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +12,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -30,6 +33,7 @@ import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelect
 import me.partypronl.piggy.presentation.tracking.track.categories.model.CategorySelectionUIModel
 import me.partypronl.piggy.presentation.tracking.track.categories.model.SelectableCategoryUIModel
 import me.partypronl.piggy.presentation.util.EventFlow
+import me.partypronl.piggy.tracking.track.categories.create.CreateCategorySheet
 import me.partypronl.piggy.util.CollectEvents
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -44,7 +48,12 @@ fun CategorySelectionScreen(
     },
 ) {
     val uiModel by viewModel.uiModel.collectAsState()
-    viewModel.navigation.HandleNavigation(navController)
+    var isCreateSheetVisible by remember { mutableStateOf(false) }
+
+    viewModel.navigation.HandleNavigation(
+        navController = navController,
+        showCreateSheet = { isCreateSheetVisible = true },
+    )
 
     Content(
         type = type,
@@ -54,6 +63,13 @@ fun CategorySelectionScreen(
         onClickContinue = viewModel::onContinueClicked,
         onClickCategory = viewModel::onCategoryClicked,
         modifier = modifier,
+    )
+
+    CreateCategorySheet(
+        type = type,
+        visible = isCreateSheetVisible,
+        onDismissRequest = { isCreateSheetVisible = false },
+        updateSelectionViewModel = viewModel::onCategoryCreated,
     )
 }
 
@@ -174,7 +190,10 @@ private fun CategoryChip(
 )
 
 @Composable
-private fun EventFlow<CategorySelectionNavigation>.HandleNavigation(navController: NavController) {
+private fun EventFlow<CategorySelectionNavigation>.HandleNavigation(
+    navController: NavController,
+    showCreateSheet: () -> Unit,
+) {
     CollectEvents {
         when (it) {
             is CategorySelectionNavigation.GoBack -> {
@@ -183,9 +202,7 @@ private fun EventFlow<CategorySelectionNavigation>.HandleNavigation(navControlle
             is CategorySelectionNavigation.OpenTrackAmount -> {
                 // TODO
             }
-            is CategorySelectionNavigation.OpenCreateCategory -> {
-                // TODO
-            }
+            is CategorySelectionNavigation.OpenCreateCategory -> showCreateSheet()
         }
     }
 }
