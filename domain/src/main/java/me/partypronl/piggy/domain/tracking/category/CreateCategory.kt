@@ -11,7 +11,7 @@ class CreateCategory(
     private val repository: CategoryRepository,
 ) {
 
-    operator fun invoke(
+    suspend operator fun invoke(
         name: String,
         type: AmountType,
     ) {

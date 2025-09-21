@@ -82,6 +82,11 @@ dependencies {
     implementation(libs.lifecycle.process)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    // Room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
     // Desugaring
     coreLibraryDesugaring(libs.desugar)
 }

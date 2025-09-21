@@ -1,9 +1,10 @@
 package me.partypronl.piggy.data.core.tracking.category
 
+import kotlinx.coroutines.flow.Flow
 import me.partypronl.piggy.domain.tracking.category.model.Category
 
 interface CategoryDataStore {
 
-    fun store(category: Category)
-    fun retrieve(): List<Category>
+    suspend fun store(category: Category)
+    fun observe(): Flow<List<Category>>
 }
