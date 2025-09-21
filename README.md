@@ -1,6 +1,20 @@
 # Piggy (Capstone project)
-This is my Capstone project for the studio Social Impact Apps, which I followed during semester 1 of the academic year 2025-2026.
+Piggy is a simple finance and budget tracking app. These are the key features
 
-Piggy is a simple finance and budget tracking app, protected by a biometric login with all data only stored locally.
+- 😄Modern, simple and user-friendly design
+- 👮‍♂️App protection with biometrics prompt
+- 📱Native Android app, built using Jetpack Compose
+- 🏗️Uses Clean Architecture and MVVM (Model-View-ViewModel)
+- 🗺️Navigation with Jetpack Compose Navigation
+- 💉Dependency injection with Koin
+- 🛢Local Database with Room
 
-It is currently a work in progress. Pictures of the end result will be placed here later.
+## Preview
+
+The app is still a work in progress. Until the app is complete and screenshots are available, please take a look at some of the designs:
+
+![App screen designs](./img/piggy-preview.png)
+
+## Background
+
+During the second semester of my second year studying Computer Science at the [Amsterdam University of Applied Sciences](https://www.amsterdamuas.com/), I interned at [Framna](https://framna.com/) as an Android Developer. I discovered I love Android Development, and decided to do a semester in Mobile Development next. This project was my 'Capstone' project for the onboarding of that semester.
