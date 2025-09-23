@@ -37,4 +37,6 @@
     <string name="date_input_today">Today</string>
     <string name="date_input_yesterday">Yesterday</string>
     <string name="track_new_amount_date_label">Date</string>
+    <string name="tracking_amount_alt_expense">Expense</string>
+    <string name="tracking_amount_alt_income">Income</string>
 </resources>

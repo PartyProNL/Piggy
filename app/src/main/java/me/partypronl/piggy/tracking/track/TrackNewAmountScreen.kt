@@ -35,6 +35,7 @@ import me.partypronl.piggy.presentation.tracking.track.TrackNewAmountUIModel
 import me.partypronl.piggy.presentation.tracking.track.TrackNewAmountViewModel
 import me.partypronl.piggy.presentation.util.EventFlow
 import me.partypronl.piggy.util.CollectEvents
+import me.partypronl.piggy.util.formatAmount
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -172,17 +173,6 @@ private fun InnerContent(
             .fillMaxWidth()
             .padding(top = 16.dp),
     )
-}
-
-@Composable
-private fun formatAmount(amount: Int): String {
-    val format = stringResource(R.string.track_new_amount_amount_value_format)
-
-    return remember(amount) {
-        val euros = amount / 100
-        val cents = amount % 100
-        format.format(euros, cents.toString().padStart(2, '0'))
-    }
 }
 
 private fun parseAmount(value: String): Int {

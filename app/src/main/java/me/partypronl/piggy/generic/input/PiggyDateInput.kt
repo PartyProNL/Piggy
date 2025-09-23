@@ -15,16 +15,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import kotlinx.datetime.Clock
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.minus
-import kotlinx.datetime.toLocalDateTime
-import kotlinx.datetime.todayIn
 import me.partypronl.piggy.R
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import me.partypronl.piggy.util.formatDate
 
 @Composable
 fun DateInput(
@@ -34,16 +27,7 @@ fun DateInput(
     modifier: Modifier = Modifier,
 ) {
     var showDialog by remember { mutableStateOf(false) }
-    val todayText = stringResource(R.string.date_input_today)
-    val yesterdayText = stringResource(R.string.date_input_yesterday)
-
-    val formattedDate = remember(value) {
-        formatDate(
-            date = value,
-            todayText = todayText,
-            yesterdayText = yesterdayText,
-        )
-    }
+    val formattedDate = formatDate(value)
 
     PiggyOutlinedTextField(
         value = formattedDate,
@@ -85,31 +69,6 @@ fun DateInput(
             }
         ) {
             DatePicker(state = state)
-        }
-    }
-}
-
-private fun formatDate(
-    date: Instant,
-    todayText: String,
-    yesterdayText: String,
-): String {
-    val zone = TimeZone.currentSystemDefault()
-    val today = Clock.System.todayIn(zone)
-
-    return when (val localDate = date.toLocalDateTime(zone).date) {
-        today -> todayText
-        today.minus(1, DateTimeUnit.DAY) -> yesterdayText
-        else -> {
-            val javaLocalDate = java.time.LocalDate.of(
-                localDate.year,
-                localDate.monthNumber,
-                localDate.dayOfMonth
-            )
-
-            javaLocalDate.format(
-                DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault())
-            )
         }
     }
 }
