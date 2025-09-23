@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import me.partypronl.piggy.R
 import me.partypronl.piggy.domain.tracking.model.AmountType
 import me.partypronl.piggy.generic.button.PiggyButton
+import me.partypronl.piggy.generic.input.PiggyOutlinedTextField
 import me.partypronl.piggy.presentation.tracking.track.categories.create.CreateCategoryArgs
 import me.partypronl.piggy.presentation.tracking.track.categories.create.CreateCategoryNavigation
 import me.partypronl.piggy.presentation.tracking.track.categories.create.CreateCategoryViewModel
@@ -79,22 +82,14 @@ private fun Content(
             .padding(horizontal = 16.dp)
             .padding(bottom = 40.dp),
     ) {
-        OutlinedTextField(
+        PiggyOutlinedTextField(
             value = uiModel.currentName,
             onValueChange = onNameInput,
-            label = {
-                Text(
-                    text = stringResource(R.string.new_category_label),
-                )
-            },
-            placeholder = {
-                Text(
-                    text = if (type == AmountType.Expense) {
-                        stringResource(R.string.new_category_placeholder_expense)
-                    } else {
-                        stringResource(R.string.new_category_placeholder_income)
-                    }
-                )
+            label = stringResource(R.string.new_category_label),
+            placeholder = if (type == AmountType.Expense) {
+                stringResource(R.string.new_category_placeholder_expense)
+            } else {
+                stringResource(R.string.new_category_placeholder_income)
             },
             modifier = Modifier.fillMaxWidth(),
         )
