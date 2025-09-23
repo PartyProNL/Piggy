@@ -1,5 +1,6 @@
 package me.partypronl.piggy.presentation.tracking.track
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,7 +43,7 @@ class TrackNewAmountViewModel(
         _uiModel.update { it.copy(description = description) }
     }
 
-    fun onSaveClicked() = viewModelScope.launchCatchingOnIO {
+    fun onSaveClicked() = viewModelScope.launchCatchingOnIO(::onTrackAmountError) {
         trackAmount(
             category = args.category,
             type = args.type,
@@ -52,5 +53,9 @@ class TrackNewAmountViewModel(
         )
 
         _navigation.emitEvent(TrackNewAmountNavigation.OpenTracking)
+    }
+
+    private fun onTrackAmountError(throwable: Throwable) {
+        Log.e("TrackNewAmountViewModel", "An error occurred saving/tracking new amount", throwable)
     }
 }

@@ -1,5 +1,6 @@
 package me.partypronl.piggy.presentation.tracking.track.categories
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,7 +48,14 @@ class CategorySelectionViewModel(
     }
 
     fun onContinueClicked() {
-        _navigation.emitEvent(CategorySelectionNavigation.OpenTrackAmount)
+        _uiModel.value.selectedCategory?.let { selectedCategory ->
+            _navigation.emitEvent(
+                CategorySelectionNavigation.OpenTrackAmount(
+                    type = args.type,
+                    category = selectedCategory.category,
+                )
+            )
+        }
     }
 
     fun onNewClicked() {
@@ -58,7 +66,7 @@ class CategorySelectionViewModel(
         nameOfCategoryToSelect = name
     }
 
-    private fun startObservingCategories() = viewModelScope.launchCatchingOnIO {
+    private fun startObservingCategories() = viewModelScope.launchCatchingOnIO(::onObserveCategoriesError) {
         observeCategories(args.type).collectLatest { categories ->
             val mapped = mapper.toUIModels(categories)
             _uiModel.update { it.copy(categories = mapped) }
@@ -68,5 +76,9 @@ class CategorySelectionViewModel(
                 _uiModel.update { it.copy(selectedCategory = newCategory) }
             }
         }
+    }
+
+    private fun onObserveCategoriesError(throwable: Throwable) {
+        Log.e("CategorySelectionViewModel", "An error occurred observing categories", throwable)
     }
 }

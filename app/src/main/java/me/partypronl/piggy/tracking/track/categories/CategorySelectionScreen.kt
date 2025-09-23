@@ -27,6 +27,7 @@ import me.partypronl.piggy.generic.NavigablePiggyTopBar
 import me.partypronl.piggy.generic.PiggyHeader
 import me.partypronl.piggy.generic.button.PiggyButton
 import me.partypronl.piggy.generic.chip.PiggyChip
+import me.partypronl.piggy.navigation.RootNavGraph
 import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionArgs
 import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionNavigation
 import me.partypronl.piggy.presentation.tracking.track.categories.CategorySelectionViewModel
@@ -199,9 +200,12 @@ private fun EventFlow<CategorySelectionNavigation>.HandleNavigation(
             is CategorySelectionNavigation.GoBack -> {
                 navController.popBackStack()
             }
-            is CategorySelectionNavigation.OpenTrackAmount -> {
-                // TODO
-            }
+            is CategorySelectionNavigation.OpenTrackAmount -> navController.navigate(
+               RootNavGraph.TrackNewAmount(
+                   type = it.type,
+                   category = it.category,
+               )
+            )
             is CategorySelectionNavigation.OpenCreateCategory -> showCreateSheet()
         }
     }

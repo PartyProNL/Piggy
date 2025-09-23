@@ -8,10 +8,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import me.partypronl.piggy.budget.BudgetScreen
+import me.partypronl.piggy.domain.tracking.category.model.Category
 import me.partypronl.piggy.domain.tracking.model.AmountType
 import me.partypronl.piggy.home.HomeScreen
 import me.partypronl.piggy.login.LoginScreen
 import me.partypronl.piggy.tracking.TrackingScreen
+import me.partypronl.piggy.tracking.track.TrackNewAmountScreen
 import me.partypronl.piggy.tracking.track.categories.CategorySelectionScreen
 import me.partypronl.piggy.util.createNavType
 
@@ -32,6 +34,9 @@ data object RootNavGraph {
 
     @Serializable
     data class SelectCategory(val type: AmountType)
+
+    @Serializable
+    data class TrackNewAmount(val type: AmountType, val category: Category)
 }
 
 fun NavGraphBuilder.rootRoutes(
@@ -70,6 +75,20 @@ fun NavGraphBuilder.rootRoutes(
     ) {
         CategorySelectionScreen(
             type = it.toRoute<RootNavGraph.SelectCategory>().type,
+            navController = navController,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    composable<RootNavGraph.TrackNewAmount>(
+        typeMap = mapOf(
+            createNavType(AmountType::class),
+            createNavType(Category::class),
+        ),
+    ) {
+        TrackNewAmountScreen(
+            type = it.toRoute<RootNavGraph.TrackNewAmount>().type,
+            category = it.toRoute<RootNavGraph.TrackNewAmount>().category,
             navController = navController,
             modifier = Modifier.fillMaxSize(),
         )

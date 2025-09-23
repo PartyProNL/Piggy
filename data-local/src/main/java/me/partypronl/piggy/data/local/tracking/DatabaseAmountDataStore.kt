@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.map
 import me.partypronl.piggy.data.core.tracking.AmountDataStore
 import me.partypronl.piggy.data.local.AppDatabase
 import me.partypronl.piggy.domain.tracking.model.Amount
+import org.koin.core.annotation.Factory
 
+@Factory
 class DatabaseAmountDataStore(
     private val appDatabase: AppDatabase,
     private val mapper: AmountEntityMapper,

@@ -12,7 +12,7 @@ import me.partypronl.piggy.data.local.tracking.category.CategoryQueries
         CategoryEntity::class,
         AmountEntity::class,
     ],
-    version = 1,
+    version = 2,
 )
 abstract class AppDatabase : RoomDatabase() {
 

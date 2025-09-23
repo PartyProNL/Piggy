@@ -23,4 +23,7 @@
     <string name="new_category_label">New category name</string>
     <string name="new_category_placeholder_expense">Rent, electricity, groceries, etc.</string>
     <string name="new_category_placeholder_income">Salary, gifts, etc.</string>
+    <string name="track_new_amount_title">How much did you spend?</string>
+    <string name="track_new_amount_subtitle">On %1$s</string>
+    <string name="track_new_amount_save">Finish</string>
 </resources>
