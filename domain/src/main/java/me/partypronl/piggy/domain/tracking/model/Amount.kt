@@ -9,5 +9,6 @@ data class Amount(
     val category: Category,
     val amount: Int,
     val date: Instant,
+    val description: String?,
     val type: AmountType,
 )

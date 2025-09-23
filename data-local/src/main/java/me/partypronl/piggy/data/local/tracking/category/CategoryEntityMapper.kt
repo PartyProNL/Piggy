@@ -1,18 +1,20 @@
 package me.partypronl.piggy.data.local.tracking.category
 
+import me.partypronl.piggy.data.local.util.AmountTypeMapper
 import me.partypronl.piggy.domain.tracking.category.model.Category
-import me.partypronl.piggy.domain.tracking.model.AmountType
 import org.koin.core.annotation.Factory
 import java.util.UUID
 
 @Factory
-class CategoryEntityMapper {
+class CategoryEntityMapper(
+    private val amountTypeMapper: AmountTypeMapper,
+) {
 
     fun toEntity(model: Category): CategoryEntity {
         return CategoryEntity(
             id = model.id.toString(),
             name = model.name,
-            isExpense = model.type == AmountType.Expense,
+            isExpense = amountTypeMapper.toEntity(model.type),
         )
     }
 
@@ -20,15 +22,11 @@ class CategoryEntityMapper {
         return entities.map(::toModel)
     }
 
-    private fun toModel(entity: CategoryEntity): Category {
+    fun toModel(entity: CategoryEntity): Category {
         return Category(
             id = UUID.fromString(entity.id),
             name = entity.name,
-            type = if (entity.isExpense) {
-                AmountType.Expense
-            } else {
-                AmountType.Income
-            }
+            type = amountTypeMapper.toModel(entity.isExpense),
         )
     }
 }
