@@ -1,15 +1,18 @@
 package me.partypronl.piggy.tracking
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -20,13 +23,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import me.partypronl.piggy.R
 import me.partypronl.piggy.domain.tracking.model.AmountType
+import me.partypronl.piggy.domain.util.isCurrentMonth
 import me.partypronl.piggy.generic.PiggyTopBar
+import me.partypronl.piggy.generic.input.PiggyMonthSelector
 import me.partypronl.piggy.navigation.PiggyNavigationBar
 import me.partypronl.piggy.presentation.tracking.TrackingAmountUIModel
 import me.partypronl.piggy.presentation.tracking.TrackingDayUIModel
@@ -47,6 +54,9 @@ fun TrackingScreen(
     Content(
         uiModel = uiModel,
         navController = navController,
+        onClickNextMonth = viewModel::onNextMonthClicked,
+        onClickPreviousMonth = viewModel::onPreviousMonthClicked,
+        onFilterType = viewModel::setTypeFilter,
         modifier = modifier,
     )
 }
@@ -55,6 +65,9 @@ fun TrackingScreen(
 private fun Content(
     uiModel: TrackingUIModel,
     navController: NavController,
+    onClickNextMonth: () -> Unit,
+    onClickPreviousMonth: () -> Unit,
+    onFilterType: (AmountType?) -> Unit,
     modifier: Modifier = Modifier,
 ) = Scaffold(
     topBar = { PiggyTopBar() },
@@ -65,12 +78,28 @@ private fun Content(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 40.dp)
+            .padding(horizontal = 16.dp, vertical = 0.dp)
             .padding(innerPadding),
     ) {
-        // Tabs here
+        PiggyMonthSelector(
+            currentMonth = uiModel.selectedMonth,
+            onClickNextMonth = if (!uiModel.selectedMonth.isCurrentMonth()) {
+                onClickNextMonth
+            } else null,
+            onClickPreviousMonth = onClickPreviousMonth,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+        )
 
-        // Loading state? Animated content transition with skeleton?
+        TabSwitcher(
+            type = uiModel.typeFilter,
+            onFilterType = onFilterType,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 32.dp),
+        )
+
         uiModel.days?.let {
             DaysList(
                 days = it
@@ -78,6 +107,69 @@ private fun Content(
         }
     }
 }
+
+@Composable
+private fun TabSwitcher(
+    type: AmountType?,
+    onFilterType: (AmountType?) -> Unit,
+    modifier: Modifier = Modifier,
+) = Row(
+    modifier = modifier
+        .background(
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shape = CircleShape,
+        )
+        .padding(4.dp),
+) {
+    TabSwitcherButton(
+        text = stringResource(R.string.tracking_screen_tab_income),
+        isActive = type == AmountType.Income,
+        onSelect = { onFilterType(AmountType.Income) },
+        modifier = Modifier.weight(1F),
+    )
+
+    TabSwitcherButton(
+        text = stringResource(R.string.tracking_screen_tab_all),
+        isActive = type == null,
+        onSelect = { onFilterType(null) },
+        modifier = Modifier.weight(1F),
+    )
+
+    TabSwitcherButton(
+        text = stringResource(R.string.tracking_screen_tab_expense),
+        isActive = type == AmountType.Expense,
+        onSelect = { onFilterType(AmountType.Expense) },
+        modifier = Modifier.weight(1F),
+    )
+}
+
+@Composable
+private fun TabSwitcherButton(
+    text: String,
+    isActive: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+) = Text(
+    text = text,
+    textAlign = TextAlign.Center,
+    style = MaterialTheme.typography.labelSmall,
+    color = if (isActive) {
+        MaterialTheme.colorScheme.surfaceContainerHighest
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    },
+    modifier = modifier
+        .clip(CircleShape)
+        .clickable(onClick = onSelect)
+        .background(
+            color = if (isActive) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            }
+        )
+        .padding(vertical = 12.dp)
+)
 
 @Composable
 private fun DaysList(

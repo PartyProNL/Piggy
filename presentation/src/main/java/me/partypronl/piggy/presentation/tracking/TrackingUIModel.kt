@@ -8,7 +8,7 @@ import kotlinx.datetime.todayIn
 import me.partypronl.piggy.domain.tracking.model.AmountType
 
 data class TrackingUIModel(
-    val selectedMonth: Month = Clock.System.todayIn(TimeZone.currentSystemDefault()).month,
+    val selectedMonth: Month = Clock.System.todayIn(TimeZone.currentSystemDefault()).month, // TODO this kind of month doesnt hold a year!
     val typeFilter: AmountType? = null,
     val days: List<TrackingDayUIModel>? = null,
 )

@@ -39,4 +39,9 @@
     <string name="track_new_amount_date_label">Date</string>
     <string name="tracking_amount_alt_expense">Expense</string>
     <string name="tracking_amount_alt_income">Income</string>
+    <string name="tracking_screen_tab_income">Income</string>
+    <string name="tracking_screen_tab_all">All</string>
+    <string name="tracking_screen_tab_expense">Expenses</string>
+    <string name="month_selector_previous">Previous month</string>
+    <string name="month_selector_next">Next month</string>
 </resources>

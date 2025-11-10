@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import me.partypronl.piggy.domain.tracking.ObserveAmounts
 import me.partypronl.piggy.domain.tracking.model.AmountType
+import me.partypronl.piggy.domain.util.getNextMonth
+import me.partypronl.piggy.domain.util.getPreviousMonth
 import me.partypronl.piggy.presentation.util.launchCatchingOnIO
 import org.koin.android.annotation.KoinViewModel
 
@@ -27,7 +29,15 @@ class TrackingViewModel(
         _uiModel.asStateFlow()
     }
 
-    fun setTypeFilter(type: AmountType) {
+    fun onPreviousMonthClicked() {
+        _uiModel.update { it.copy(selectedMonth = it.selectedMonth.getPreviousMonth()) }
+    }
+
+    fun onNextMonthClicked() {
+        _uiModel.update { it.copy(selectedMonth = it.selectedMonth.getNextMonth()) }
+    }
+
+    fun setTypeFilter(type: AmountType?) {
         _uiModel.update { it.copy(typeFilter = type) }
     }
 
