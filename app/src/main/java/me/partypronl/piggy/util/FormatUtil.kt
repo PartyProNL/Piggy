@@ -52,3 +52,7 @@ fun formatAmount(amount: Int): String {
         format.format(euros, cents.toString().padStart(2, '0'))
     }
 }
+
+fun formatPercentage(percentage: Float): String {
+    return String.format("%.1f%%", percentage * 100)
+}
