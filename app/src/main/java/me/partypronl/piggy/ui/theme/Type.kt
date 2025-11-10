@@ -50,4 +50,11 @@ val Typography = Typography(
         lineHeight = 14.sp,
         letterSpacing = 0.3.sp,
     ),
+    displayMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 32.sp,
+        lineHeight = 38.sp,
+        letterSpacing = 0.3.sp,
+    ),
 )

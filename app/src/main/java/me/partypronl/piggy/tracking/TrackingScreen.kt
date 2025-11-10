@@ -78,7 +78,7 @@ private fun Content(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 0.dp)
+            .padding(horizontal = 16.dp)
             .padding(innerPadding),
     ) {
         PiggyMonthSelector(

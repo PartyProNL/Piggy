@@ -44,4 +44,7 @@
     <string name="tracking_screen_tab_expense">Expenses</string>
     <string name="month_selector_previous">Previous month</string>
     <string name="month_selector_next">Next month</string>
+    <string name="home_budget_left">Budget left</string>
+    <string name="home_income">Income</string>
+    <string name="home_spent">Spent</string>
 </resources>
