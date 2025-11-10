@@ -47,4 +47,8 @@
     <string name="home_budget_left">Budget left</string>
     <string name="home_income">Income</string>
     <string name="home_spent">Spent</string>
+    <string name="budget_this_month">Budget this month</string>
+    <string name="budget_currently_spent">Currently spent</string>
+    <string name="budget_expected_spent">Expected</string>
+    <string name="budget_expected_leftover_amount">Expected end result</string>
 </resources>
